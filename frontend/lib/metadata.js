@@ -57,6 +57,9 @@ export function constructMetadata({
     creator: SITE_NAME,
     publisher: SITE_NAME,
     metadataBase: DEFAULT_BASE_URL,
+    icons: {
+      shortcut: '/favicon.ico',
+    },
     alternates: {
       canonical: url,
     },

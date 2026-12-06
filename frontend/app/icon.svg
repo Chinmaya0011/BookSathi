@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338ca" />
+      <stop offset="50%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="32" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bevelGrad" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.45" />
+    </linearGradient>
+    <filter id="iconShadow" x="10" y="10" width="44" height="46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#1e1b4b" flood-opacity="0.38" />
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Squircle with 3D Gradient -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" />
+  <!-- Top Gloss Highlight -->
+  <path d="M18 3 H46 A15 15 0 0 1 61 18 V24 C46 31 18 31 3 24 V18 A15 15 0 0 1 18 3 Z" fill="url(#glossGrad)" />
+  <!-- Subtle 3D Bevel Border -->
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#bevelGrad)" stroke-width="1.5" />
+
+  <!-- CalendarCheck Mark with Drop Shadow -->
+  <g filter="url(#iconShadow)" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Calendar Top Pins -->
+    <path d="M23 15V21" />
+    <path d="M41 15V21" />
+    <!-- Calendar Body -->
+    <rect x="15" y="19" width="34" height="30" rx="5.5" fill="rgba(255,255,255,0.12)" />
+    <!-- Header Divider -->
+    <path d="M15 28H49" />
+    <!-- Checkmark -->
+    <path d="M25.5 38.5L30 43L39 34" />
+  </g>
+</svg>
