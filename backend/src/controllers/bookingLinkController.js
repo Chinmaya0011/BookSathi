@@ -104,7 +104,7 @@ export const updateBookingSlug = async (req, res, next) => {
     const updated = await ProfessionalProfile.findOneAndUpdate(
       { userId: req.user._id },
       { $set: { bookingSlug: cleanSlug } },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     const bookingUrl = getProfessionalPublicUrl(updated.bookingSlug);

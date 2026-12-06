@@ -258,7 +258,7 @@ export const getPaymentStatusByOrderId = async (orderId) => {
             paymentStatus: isDemo ? 'DEMO_PAID' : 'PAID',
             isDemo,
             status: 'CONFIRMED',
-          }, { new: true });
+          }, { returnDocument: 'after' });
           const proProfile = await ProfessionalProfile.findById(payment.professionalId);
           emitPaymentReceived({ payment, appointment: appt, professional: proProfile }).catch(() => {});
         }
@@ -388,7 +388,7 @@ export const verifyAndConfirmPayment = async ({
       paymentId: payment._id,
       status: 'CONFIRMED',
     },
-    { new: true }
+    { returnDocument: 'after' }
   ).populate('professionalId');
 
   const pro = appointment?.professionalId || await ProfessionalProfile.findById(payment.professionalId);
@@ -487,7 +487,7 @@ export const handleCashfreeWebhook = async ({ rawBody, headers, body }) => {
           paymentStatus: 'PAID',
           status: 'CONFIRMED',
         },
-        { new: true }
+        { returnDocument: 'after' }
       ).populate('professionalId');
 
       const pro = appt?.professionalId || await ProfessionalProfile.findById(payment.professionalId);
@@ -528,7 +528,7 @@ export const handleCashfreeWebhook = async ({ rawBody, headers, body }) => {
 
     const appt = await Appointment.findByIdAndUpdate(payment.appointmentId, {
       paymentStatus: 'REFUNDED',
-    }, { new: true });
+    }, { returnDocument: 'after' });
 
     const pro = await ProfessionalProfile.findById(payment.professionalId);
     emitPaymentRefunded({ payment, appointment: appt, professional: pro }).catch(() => {});
@@ -682,7 +682,7 @@ export const processPaymentRefund = async (professionalId, {
 
   const appointment = await Appointment.findByIdAndUpdate(payment.appointmentId, {
     paymentStatus: 'REFUNDED',
-  }, { new: true });
+  }, { returnDocument: 'after' });
 
   const pro = await ProfessionalProfile.findById(payment.professionalId);
   emitPaymentRefunded({ payment, appointment, professional: pro }).catch(() => {});

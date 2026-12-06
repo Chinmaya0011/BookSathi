@@ -38,7 +38,7 @@ export const markAsRead = async (req, res, next) => {
     const notification = await Notification.findByIdAndUpdate(
       id,
       { isRead: true },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!notification) {

@@ -42,7 +42,7 @@ export default function QuickActionsStrip({
 
         {/* 2. Block Time / Leave */}
         <Link
-          href="/dashboard/setup?tab=hours"
+          href="/dashboard/blocked-dates"
           className="flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-rose-50/60 hover:border-rose-200 active:scale-[0.98] transition-all text-left group min-h-[56px] shadow-2xs"
         >
           <div className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold shadow-xs group-hover:scale-105 transition-transform shrink-0">

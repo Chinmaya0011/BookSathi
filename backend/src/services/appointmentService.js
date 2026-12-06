@@ -1134,7 +1134,7 @@ export const joinPublicQueueService = async (slug, bookingData) => {
   const counter = await DailyQueueCounter.findOneAndUpdate(
     { professionalId: profile._id, dateString: targetDate },
     { $inc: { lastQueueNumber: 1 } },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { returnDocument: 'after', upsert: true, setDefaultsOnInsert: true }
   );
 
   const allocatedQueueNumber = counter.lastQueueNumber;
@@ -1294,7 +1294,7 @@ export const callNextQueueNumberService = async ({ professionalId, dateString, t
   const counter = await DailyQueueCounter.findOneAndUpdate(
     { professionalId: profile._id, dateString: targetDate },
     { $set: { currentServingNumber: queueNumToCall } },
-    { new: true, upsert: true }
+    { returnDocument: 'after', upsert: true }
   );
 
   // Update professional profile calling number
@@ -1316,7 +1316,7 @@ export const callNextQueueNumberService = async ({ professionalId, dateString, t
         startedAt: new Date(),
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   // Real-time broadcast
@@ -1779,7 +1779,7 @@ export const createManualBooking = async (professionalId, bookingData) => {
     const counter = await DailyQueueCounter.findOneAndUpdate(
       { professionalId: profile._id, dateString: targetDate },
       { $inc: { lastQueueNumber: 1 } },
-      { new: true, upsert: true, setDefaultsOnInsert: true }
+      { returnDocument: 'after', upsert: true, setDefaultsOnInsert: true }
     );
     const allocatedQueueNumber = counter.lastQueueNumber;
     const { rawToken, tokenHash } = generateCancelToken();

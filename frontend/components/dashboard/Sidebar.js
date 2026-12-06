@@ -38,7 +38,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { profile, user, logout } = useAuth();
-  const { fetchMyOrder } = useQrBannerStore();
+  const { fetchMyOrder, order } = useQrBannerStore();
   const [collapsed, setCollapsed] = useState(false);
 
   const role = user?.role || 'USER';
@@ -111,14 +111,17 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           { label: 'Users', href: '/admin/users', icon: Users },
           { label: 'Professionals', href: '/admin/professionals', icon: ShieldCheck },
           { label: 'Appointments', href: '/admin/appointments', icon: Calendar },
+          { label: 'Grievance Desk', href: '/admin/grievances', icon: LifeBuoy },
+          { label: 'Standee Orders', href: '/admin/orders', icon: QrCode },
         ],
       },
       {
-        title: 'System',
+        title: 'System & Finance',
         items: [
+          { label: 'Subscriptions', href: '/admin/subscriptions', icon: Sparkles },
+          { label: 'Financials', href: '/admin/payments', icon: CreditCard },
           { label: 'Security Logs', href: '/admin/security', icon: ShieldAlert },
           { label: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldAlert },
-          { label: 'Financials', href: '/admin/payments', icon: CreditCard },
           { label: 'Platform Settings', href: '/admin/settings', icon: Settings },
         ],
       },
@@ -131,19 +134,34 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
         items: [
           { label: 'Today & Queue', href: '/dashboard', icon: LayoutDashboard, exact: true },
           { label: 'Appointments', href: '/dashboard/appointments', icon: Calendar },
-          { label: 'Availability & Shifts', href: '/dashboard/availability', icon: Clock },
-          { label: 'Services & Fees', href: '/dashboard/services', icon: Briefcase },
-          { label: 'My Link & QR', href: '/dashboard/booking-link', icon: QrCode },
           { label: 'Clients / Patients', href: '/dashboard/clients', icon: Users },
+          { label: 'Availability & Shifts', href: '/dashboard/availability', icon: Clock },
+          { label: 'Blocked Dates & Leave', href: '/dashboard/blocked-dates', icon: Ban },
+          { label: 'Services & Fees', href: '/dashboard/services', icon: Briefcase },
         ],
       },
       {
-        title: 'Settings & Setup',
+        title: 'Marketing & Tools',
+        items: [
+          { label: 'Booking Link & QR', href: '/dashboard/booking-link', icon: QrCode },
+          { label: 'Clinic QR Standee', href: '/dashboard/qr-banner', icon: Sparkles, badge: order ? 'TRACK' : 'KIT' },
+        ],
+      },
+      {
+        title: 'Communication',
+        items: [
+          { label: 'Messages Hub', href: '/dashboard/messages', icon: MessageSquare },
+          { label: 'Notifications', href: '/dashboard/notifications', icon: Bell },
+          { label: 'Help & Grievances', href: '/dashboard/grievance', icon: LifeBuoy },
+        ],
+      },
+      {
+        title: 'Business & Settings',
         items: [
           { label: 'Business Profile', href: '/dashboard/setup', icon: User },
+          { label: 'Payments & Slips', href: '/dashboard/payments', icon: CreditCard },
           { label: 'Subscription & Plans', href: '/dashboard/subscription', icon: Sparkles },
           { label: 'Booking Rules & Security', href: '/dashboard/settings', icon: Settings },
-          { label: 'Payments & Slips', href: '/dashboard/payments', icon: CreditCard },
         ],
       },
     ];
@@ -174,12 +192,12 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
       <aside
         className={cn(
           'fixed inset-y-0 left-0 z-50 bg-[#090d16] text-slate-300 flex flex-col transition-all duration-200 ease-in-out md:translate-x-0 md:sticky md:top-0 md:h-screen md:shrink-0 select-none border-r border-slate-800/80 shadow-2xl md:shadow-none overflow-hidden font-sans',
-          mobileOpen ? 'translate-x-0 w-68 max-w-[85vw]' : '-translate-x-full md:translate-x-0',
+          mobileOpen ? 'translate-x-0 w-72 max-w-[85vw]' : '-translate-x-full md:translate-x-0',
           isCollapsed ? 'md:w-[70px]' : 'md:w-64'
         )}
       >
         {/* Brand Header with Top Clearance & Margin */}
-        <div className="h-15 px-4 border-b border-slate-800/80 shrink-0 flex items-center justify-between">
+        <div className="h-14 px-4 border-b border-slate-800/80 shrink-0 flex items-center justify-between">
           {!isCollapsed ? (
             <>
               <Link
@@ -288,7 +306,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
                         isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2',
                         isActive
                           ? 'bg-indigo-600 text-white shadow-xs shadow-indigo-600/30 font-semibold'
-                          : 'text-slate-400 hover:text-slate-100 hover:bg-slate-850/60'
+                          : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
                       )}
                     >
                       <div

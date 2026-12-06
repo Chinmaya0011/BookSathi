@@ -667,7 +667,7 @@ export default function AppointmentsPage() {
           </div>
 
           {/* View Mode Toggle: Calendar vs Timeline vs Table */}
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-end lg:self-auto shrink-0">
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto no-scrollbar shrink-0">
             <button
               onClick={() => setViewMode('calendar')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${

@@ -29,6 +29,7 @@ import {
   IndianRupee,
   LogOut,
   ChevronRight,
+  Bell,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
@@ -106,7 +107,7 @@ export default function MobileBottomNav({ onOpenManualModal }) {
       },
     ];
   } else {
-    // PROFESSIONAL role (Today, Bookings, + Walk-in, Link & QR, Settings)
+    // PROFESSIONAL role (Today, Bookings, + Walk-in, Link & QR, More)
     navItems = [
       {
         label: 'Today',
@@ -136,9 +137,10 @@ export default function MobileBottomNav({ onOpenManualModal }) {
         icon: QrCode,
       },
       {
-        label: 'Setup',
-        href: '/dashboard/setup',
-        icon: Settings,
+        label: 'More',
+        isAction: true,
+        action: () => setMoreMenuOpen(true),
+        icon: Menu,
       },
     ];
   }
@@ -179,26 +181,71 @@ export default function MobileBottomNav({ onOpenManualModal }) {
     },
   ];
 
+  const userQuickActions = [
+    {
+      id: 'find',
+      title: 'Find Doctors & Professionals',
+      subtitle: 'Browse specialists & book consultations',
+      icon: Search,
+      iconColor: 'bg-indigo-600 text-white shadow-indigo-600/30',
+      href: '/dashboard/find',
+      action: () => setCreateSheetOpen(false),
+    },
+    {
+      id: 'lookup',
+      title: 'Lookup Booking Pass',
+      subtitle: 'Find token slip by mobile number',
+      icon: Calendar,
+      iconColor: 'bg-sky-600 text-white shadow-sky-600/30',
+      href: '/lookup',
+      action: () => setCreateSheetOpen(false),
+    },
+    {
+      id: 'support',
+      title: 'Help & Grievance Desk',
+      subtitle: 'Report booking or payment issues',
+      icon: LifeBuoy,
+      iconColor: 'bg-purple-600 text-white shadow-purple-600/30',
+      href: '/dashboard/grievance',
+      action: () => setCreateSheetOpen(false),
+    },
+  ];
+
   // More Drawer Categorized Sections for Professional
   const proMoreSections = [
     {
-      title: 'PRACTICE SETUP',
+      title: 'PRACTICE OPERATIONS',
       items: [
-        { label: 'Setup Hub', href: '/dashboard/setup', icon: Settings, desc: 'Profile, services, hours & policies' },
-        { label: 'Share Booking & QR', href: '/dashboard/booking-link', icon: Sparkles, desc: 'Public URL, QR & WhatsApp' },
+        { label: 'Today & Queue', href: '/dashboard', icon: LayoutDashboard, desc: 'Live token stream & call next' },
+        { label: 'Bookings & Schedule', href: '/dashboard/appointments', icon: Calendar, desc: 'All online & walk-in bookings' },
+        { label: 'Clients / Patients', href: '/dashboard/clients', icon: Users, desc: 'Client profiles & history' },
+        { label: 'Weekly Shifts', href: '/dashboard/availability', icon: Clock, desc: 'Working days & hours' },
+        { label: 'Blocked Dates', href: '/dashboard/blocked-dates', icon: Ban, desc: 'Holidays & emergency leaves' },
+        { label: 'Services & Fees', href: '/dashboard/services', icon: Briefcase, desc: 'Tariffs & consultation durations' },
       ],
     },
     {
-      title: 'GROWTH & REVENUE',
+      title: 'MARKETING & TOOLS',
       items: [
-        { label: 'Payments & Revenue', href: '/dashboard/payments', icon: CreditCard, desc: 'Earnings, receipts & ledger' },
-        { label: 'Messages', href: '/dashboard/messages', icon: MessageSquare, desc: 'Client chat & inquiries' },
+        { label: 'Booking Link & QR', href: '/dashboard/booking-link', icon: QrCode, desc: 'Public URL, QR & WhatsApp' },
+        { label: 'Clinic QR Standee', href: '/dashboard/qr-banner', icon: Sparkles, desc: 'Acrylic reception standee kit' },
       ],
     },
     {
-      title: 'SUPPORT',
+      title: 'MESSAGES & FINANCIALS',
       items: [
-        { label: 'Help & Support', href: '/dashboard/grievance', icon: LifeBuoy, desc: 'Guides, FAQs & ticket triage' },
+        { label: 'Messages Hub', href: '/dashboard/messages', icon: MessageSquare, desc: 'Client chat & inquiries' },
+        { label: 'Notifications', href: '/dashboard/notifications', icon: Bell, desc: 'Booking alerts & activity' },
+        { label: 'Payments & Revenue', href: '/dashboard/payments', icon: CreditCard, desc: 'Earnings, slips & ledger' },
+      ],
+    },
+    {
+      title: 'ACCOUNT & SUPPORT',
+      items: [
+        { label: 'Business Profile', href: '/dashboard/setup', icon: User, desc: 'Profile info & verification' },
+        { label: 'Subscription & Plans', href: '/dashboard/subscription', icon: Sparkles, desc: 'Pro plan & membership' },
+        { label: 'Booking Rules & Security', href: '/dashboard/settings', icon: Settings, desc: 'Buffers, advance limits & security' },
+        { label: 'Help & Grievances', href: '/dashboard/grievance', icon: LifeBuoy, desc: 'Admin dispute & support desk' },
       ],
     },
   ];
@@ -231,7 +278,7 @@ export default function MobileBottomNav({ onOpenManualModal }) {
             </div>
 
             <div className="space-y-2.5">
-              {proQuickActions.map((act) => {
+              {(role === 'USER' ? userQuickActions : proQuickActions).map((act) => {
                 const Icon = act.icon;
                 if (act.href) {
                   return (

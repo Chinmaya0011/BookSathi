@@ -106,7 +106,7 @@ export const subscriptionService = {
           paymentId: gatewayOrder.orderId,
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     return {
@@ -165,7 +165,7 @@ export const subscriptionService = {
           isDemoPlan: isDemo,
         },
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     const amount = billingCycle === 'YEARLY' ? 1499 : 199;
@@ -186,7 +186,7 @@ export const subscriptionService = {
           expiresAt,
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     await sendAndPersistNotification({
@@ -217,7 +217,7 @@ export const subscriptionService = {
             planExpiresAt: null,
           },
         },
-        { new: true }
+        { returnDocument: 'after' }
       );
       return {
         success: true,

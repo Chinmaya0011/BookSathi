@@ -41,7 +41,7 @@ export const updateAppointmentType = async (req, res, next) => {
     const updated = await AppointmentType.findOneAndUpdate(
       { _id: id, professionalId: req.profile._id },
       { $set: updateFields },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!updated) {
       return errorResponse(res, 404, 'Appointment type not found');

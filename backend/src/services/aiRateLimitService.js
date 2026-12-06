@@ -141,7 +141,7 @@ export async function consumeAiQuery({ user, profile, ip = '' }) {
           lastUsedAt: new Date(),
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     return {
@@ -168,7 +168,7 @@ export async function consumeAiQuery({ user, profile, ip = '' }) {
         lastUsedAt: new Date(),
       },
     },
-    { upsert: false, new: true }
+    { upsert: false, returnDocument: 'after' }
   );
 
   if (!record) {

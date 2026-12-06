@@ -57,13 +57,12 @@ export const generateAiResponse = async ({
     return generateLocalFallbackResponse({ userMessage, databaseContext, userRole, structuredData });
   }
 
-  // Model hierarchy prioritizing reliable Google Gemini 3.x and 2.5 models
+  // Model hierarchy prioritizing fast, high-availability Google Gemini 3.5 models
   const candidateModels = [
-    process.env.GEMINI_MODEL || 'gemini-3.5-flash',
+    process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+    'gemini-3.5-flash-lite',
     'gemini-3.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-3.7-flash',
-    'gemini-3.6-flash',
+    'gemini-flash-lite-latest',
     'gemini-flash-latest',
   ];
 

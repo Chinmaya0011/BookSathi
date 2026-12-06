@@ -99,13 +99,13 @@ export default function NextPatientSpotlight({
         {/* Right: Primary "Call Next" & Quick Connect Actions (Mobile Aligned) */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full md:w-auto shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/10">
           {nextCustomer && (
-            <div className="grid grid-cols-3 sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
               {whatsappUrl && (
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-2xs transition-colors"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-2xs transition-colors shrink-0"
                   title="Ping on WhatsApp"
                 >
                   <MessageCircle className="w-3.5 h-3.5 shrink-0" />
@@ -116,7 +116,7 @@ export default function NextPatientSpotlight({
               {nextCustomer.customerPhone && (
                 <a
                   href={`tel:${nextCustomer.customerPhone}`}
-                  className="p-2 sm:p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors flex items-center justify-center"
+                  className="p-2 sm:p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors flex items-center justify-center shrink-0"
                   title="Call patient"
                 >
                   <Phone className="w-3.5 h-3.5 shrink-0" />
@@ -129,7 +129,7 @@ export default function NextPatientSpotlight({
                   type="button"
                   onClick={() => onQuickStatusUpdate(nextCustomer._id, 'DONE')}
                   disabled={updatingStatusId === nextCustomer._id}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs transition-colors cursor-pointer shadow-2xs shrink-0"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Done</span>
@@ -139,7 +139,7 @@ export default function NextPatientSpotlight({
                   type="button"
                   onClick={() => onQuickStatusUpdate(nextCustomer._id, 'IN_PROGRESS')}
                   disabled={updatingStatusId === nextCustomer._id}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition-colors cursor-pointer shadow-2xs shrink-0"
                 >
                   <Play className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">Start</span>

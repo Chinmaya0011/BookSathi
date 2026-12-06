@@ -88,7 +88,7 @@ export const updateProfile = async (req, res, next) => {
     const profile = await ProfessionalProfile.findOneAndUpdate(
       { userId: req.user._id },
       { $set: safeUpdate },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).lean();
 
     if (!profile) {

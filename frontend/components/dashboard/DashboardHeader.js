@@ -24,6 +24,7 @@ import {
   Copy,
   Check,
   ChevronLeft,
+  LifeBuoy,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
@@ -45,6 +46,8 @@ const SUBPAGE_METADATA = {
   '/dashboard/messages': { title: 'Messages Hub', back: '/dashboard' },
   '/dashboard/notifications': { title: 'Notifications', back: '/dashboard' },
   '/dashboard/grievance': { title: 'Help & Support', back: '/dashboard' },
+  '/dashboard/qr-banner': { title: 'Clinic QR Standee', back: '/dashboard' },
+  '/dashboard/find': { title: 'Find Professionals', back: '/dashboard' },
   '/dashboard/profile': { title: 'Profile Settings', back: '/dashboard/setup' },
   '/dashboard/settings': { title: 'Account Settings', back: '/dashboard/setup' },
   '/dashboard/payments': { title: 'Payments & Revenue', back: '/dashboard' },
@@ -441,6 +444,15 @@ export default function DashboardHeader({ setMobileOpen }) {
               >
                 <CreditCard className="w-3.5 h-3.5 text-slate-400" />
                 <span>Payments</span>
+              </Link>
+
+              <Link
+                href="/dashboard/grievance"
+                onClick={() => setProfileDropdownOpen(false)}
+                className="flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+              >
+                <LifeBuoy className="w-3.5 h-3.5 text-slate-400" />
+                <span>Help & Support</span>
               </Link>
 
               <div className="border-t border-slate-100 my-0.5" />

@@ -69,11 +69,18 @@ async function runConcurrencyTests() {
   }
   console.log('✓ Test professional & full day availability initialized');
 
+  // Helper to generate dynamic future dates
+  const getFutureDate = (daysAhead) => {
+    const d = new Date();
+    d.setDate(d.getDate() + daysAhead);
+    return d.toISOString().split('T')[0];
+  };
+
   // ============================================================
   // TEST 1: 20 Parallel Requests for Exact Same Window
   // ============================================================
   console.log('\n--- [TEST 1] 20 Parallel Concurrent Booking Requests for Same Slot (10:00 - 10:30) ---');
-  const targetDate = '2026-09-25';
+  const targetDate = getFutureDate(5);
   const targetTime = '10:00';
   const competitorsCount = 20;
 
@@ -129,7 +136,7 @@ async function runConcurrencyTests() {
   // (09:00 - 09:30 vs 09:15 - 09:45 vs 08:45 - 09:15 vs 09:30 - 10:00)
   // ============================================================
   console.log('\n--- [TEST 2] Overlapping Slots with Different Durations & Offset Bounds ---');
-  const overlapDate = '2026-09-26';
+  const overlapDate = getFutureDate(6);
 
   // 1. First appointment: 09:00 - 09:30 (startMinutes: 540, endMinutes: 570)
   const firstAppt = await createPublicBooking('dr-lock', {
@@ -198,7 +205,7 @@ async function runConcurrencyTests() {
   // TEST 3: Slot HOLD Expiry & Reclamation
   // ============================================================
   console.log('\n--- [TEST 3] Slot HOLD Expiry and Slot Reclamation ---');
-  const holdDate = '2026-09-27';
+  const holdDate = getFutureDate(7);
   const holdTime = '11:00';
 
   // 1. Create a HOLD slot
@@ -257,7 +264,7 @@ async function runConcurrencyTests() {
   // TEST 4: Walk-in / Manual Booking Uses Same Atomic Lock
   // ============================================================
   console.log('\n--- [TEST 4] Walk-in / Manual Booking Uses Unified Transaction Lock ---');
-  const manualDate = '2026-09-28';
+  const manualDate = getFutureDate(8);
   const manualTime = '14:00';
 
   // Create manual walk-in booking
